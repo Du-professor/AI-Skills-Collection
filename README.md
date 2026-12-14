@@ -34,29 +34,29 @@ downloadable ZIP packages.
 
 | Skill | 功能说明 | 源码 | 发布包 |
 | --- | --- | --- | --- |
-| `optimize-seo-content` | 关键词发现、搜索意图分析、标题与元描述优化、页面检查及 SEO 质量评估。 | [查看源码](./skills/optimize-seo-content/) | [下载 ZIP](./packages/optimize-seo-content.zip) |
-| `prospect-outreach` | 潜在客户研究、匹配度与外联准备度评估，以及证据化客户开发内容生成。 | [查看源码](./skills/prospect-outreach/) | [下载 ZIP](./packages/prospect-outreach-skill-standard.zip) |
+| `optimize-seo-content` | 关键词发现、搜索意图分析、标题与元描述优化、页面检查及 SEO 质量评估。 | [查看源码](./skills/optimize-seo-content/) | [下载 ZIP](./packages/optimize-seo-content-v1.0.0.zip) |
+| `prospect-outreach` | 潜在客户研究、匹配度与外联准备度评估，以及证据化客户开发内容生成。 | [查看源码](./skills/prospect-outreach/) | [下载 ZIP](./packages/prospect-outreach-v1.0.0.zip) |
 
 #### 规划与公共信息处理
 
 | Skill | 功能说明 | 源码 | 发布包 |
 | --- | --- | --- | --- |
-| `personalized-travel-planner` | 按预算、时间、兴趣、同行人和长期偏好生成国内多日旅行行程。 | [查看源码](./skills/personalized-travel-planner/) | [下载 ZIP](./packages/personalized-travel-planner.zip) |
-| `policy-brief` | 生成政策摘要、条款级要点、多政策对比矩阵和基于原文的问答。 | [查看源码](./skills/policy-brief/) | [下载 ZIP](./packages/policy-brief.zip) |
+| `personalized-travel-planner` | 按预算、时间、兴趣、同行人和长期偏好生成国内多日旅行行程。 | [查看源码](./skills/personalized-travel-planner/) | [下载 ZIP](./packages/personalized-travel-planner-v1.0.0.zip) |
+| `policy-brief` | 生成政策摘要、条款级要点、多政策对比矩阵和基于原文的问答。 | [查看源码](./skills/policy-brief/) | [下载 ZIP](./packages/policy-brief-v1.0.0.zip) |
 
 #### 职业发展与语言学习
 
 | Skill | 功能说明 | 源码 | 发布包 |
 | --- | --- | --- | --- |
 | `resume-job-fit-coach` | 分析简历与岗位描述的匹配度，提供证据化修改建议、面试题和定制简历。 | [查看源码](./skills/resume-job-fit-coach/) | [下载 ZIP](./packages/resume-job-fit-coach-v1.0.0.zip) |
-| `spoken-english-coach` | 英语口语角色扮演、即时纠错、会话报告及跨会话学习档案。 | [查看源码](./skills/spoken-english-coach/) | [下载 ZIP](./packages/spoken-english-coach.zip) |
+| `spoken-english-coach` | 英语口语角色扮演、即时纠错、会话报告及跨会话学习档案。 | [查看源码](./skills/spoken-english-coach/) | [下载 ZIP](./packages/spoken-english-coach-v1.0.0.zip) |
 
 #### 技术决策与安全审计
 
 | Skill | 功能说明 | 源码 | 发布包 |
 | --- | --- | --- | --- |
-| `tech-tradeoff-analysis` | 对开源技术方案开展证据化利弊分析，说明适用条件、风险和退出成本。 | [查看源码](./skills/tech-tradeoff-analysis/) | [下载 ZIP](./packages/tech-tradeoff-analysis.zip) |
-| `server-vulnerability-evidence-auditor` | 仅针对已授权本机执行防御性漏洞证据核查，并生成结构化整改报告。 | [查看源码](./skills/server-vulnerability-evidence-auditor/) | [下载 ZIP](./packages/server-vulnerability-evidence-auditor.zip) |
+| `tech-tradeoff-analysis` | 对开源技术方案开展证据化利弊分析，说明适用条件、风险和退出成本。 | [查看源码](./skills/tech-tradeoff-analysis/) | [下载 ZIP](./packages/tech-tradeoff-analysis-v1.0.0.zip) |
+| `server-vulnerability-evidence-auditor` | 仅针对已授权本机执行防御性漏洞证据核查，并生成结构化整改报告。 | [查看源码](./skills/server-vulnerability-evidence-auditor/) | [下载 ZIP](./packages/server-vulnerability-evidence-auditor-v1.0.0.zip) |
 
 ### 目录结构
 
@@ -78,14 +78,14 @@ downloadable ZIP packages.
 └── packages/
     ├── ecommerce-competitive-insights-v1.0.0.zip
     ├── enterprise-data-analyst-v1.0.0.zip
-    ├── optimize-seo-content.zip
-    ├── personalized-travel-planner.zip
-    ├── policy-brief.zip
-    ├── prospect-outreach-skill-standard.zip
+    ├── optimize-seo-content-v1.0.0.zip
+    ├── personalized-travel-planner-v1.0.0.zip
+    ├── policy-brief-v1.0.0.zip
+    ├── prospect-outreach-v1.0.0.zip
     ├── resume-job-fit-coach-v1.0.0.zip
-    ├── server-vulnerability-evidence-auditor.zip
-    ├── spoken-english-coach.zip
-    └── tech-tradeoff-analysis.zip
+    ├── server-vulnerability-evidence-auditor-v1.0.0.zip
+    ├── spoken-english-coach-v1.0.0.zip
+    └── tech-tradeoff-analysis-v1.0.0.zip
 ```
 
 ### 使用方法
@@ -148,29 +148,29 @@ The repository provides both source code and release packages:
 
 | Skill | Description | Source | Package |
 | --- | --- | --- | --- |
-| `optimize-seo-content` | Keyword discovery, search-intent analysis, title and meta-description optimization, page review, and SEO quality assessment. | [View source](./skills/optimize-seo-content/) | [Download ZIP](./packages/optimize-seo-content.zip) |
-| `prospect-outreach` | Prospect research, fit and outreach-readiness assessment, and evidence-based outreach content generation. | [View source](./skills/prospect-outreach/) | [Download ZIP](./packages/prospect-outreach-skill-standard.zip) |
+| `optimize-seo-content` | Keyword discovery, search-intent analysis, title and meta-description optimization, page review, and SEO quality assessment. | [View source](./skills/optimize-seo-content/) | [Download ZIP](./packages/optimize-seo-content-v1.0.0.zip) |
+| `prospect-outreach` | Prospect research, fit and outreach-readiness assessment, and evidence-based outreach content generation. | [View source](./skills/prospect-outreach/) | [Download ZIP](./packages/prospect-outreach-v1.0.0.zip) |
 
 #### Planning and Public Information
 
 | Skill | Description | Source | Package |
 | --- | --- | --- | --- |
-| `personalized-travel-planner` | Multi-day domestic itineraries based on budget, time, interests, companions, and long-term preferences. | [View source](./skills/personalized-travel-planner/) | [Download ZIP](./packages/personalized-travel-planner.zip) |
-| `policy-brief` | Policy summaries, clause-level highlights, multi-policy comparison matrices, and source-grounded Q&A. | [View source](./skills/policy-brief/) | [Download ZIP](./packages/policy-brief.zip) |
+| `personalized-travel-planner` | Multi-day domestic itineraries based on budget, time, interests, companions, and long-term preferences. | [View source](./skills/personalized-travel-planner/) | [Download ZIP](./packages/personalized-travel-planner-v1.0.0.zip) |
+| `policy-brief` | Policy summaries, clause-level highlights, multi-policy comparison matrices, and source-grounded Q&A. | [View source](./skills/policy-brief/) | [Download ZIP](./packages/policy-brief-v1.0.0.zip) |
 
 #### Career Development and Language Learning
 
 | Skill | Description | Source | Package |
 | --- | --- | --- | --- |
 | `resume-job-fit-coach` | Resume-to-job fit analysis with evidence-based revisions, interview questions, and tailored resumes. | [View source](./skills/resume-job-fit-coach/) | [Download ZIP](./packages/resume-job-fit-coach-v1.0.0.zip) |
-| `spoken-english-coach` | Spoken-English role-play, immediate corrections, session reports, and cross-session learning profiles. | [View source](./skills/spoken-english-coach/) | [Download ZIP](./packages/spoken-english-coach.zip) |
+| `spoken-english-coach` | Spoken-English role-play, immediate corrections, session reports, and cross-session learning profiles. | [View source](./skills/spoken-english-coach/) | [Download ZIP](./packages/spoken-english-coach-v1.0.0.zip) |
 
 #### Technical Decisions and Security Auditing
 
 | Skill | Description | Source | Package |
 | --- | --- | --- | --- |
-| `tech-tradeoff-analysis` | Evidence-based trade-off analysis for open-source technologies, including fit, risks, and exit costs. | [View source](./skills/tech-tradeoff-analysis/) | [Download ZIP](./packages/tech-tradeoff-analysis.zip) |
-| `server-vulnerability-evidence-auditor` | Defensive vulnerability evidence checks on authorized local machines with structured remediation reports. | [View source](./skills/server-vulnerability-evidence-auditor/) | [Download ZIP](./packages/server-vulnerability-evidence-auditor.zip) |
+| `tech-tradeoff-analysis` | Evidence-based trade-off analysis for open-source technologies, including fit, risks, and exit costs. | [View source](./skills/tech-tradeoff-analysis/) | [Download ZIP](./packages/tech-tradeoff-analysis-v1.0.0.zip) |
+| `server-vulnerability-evidence-auditor` | Defensive vulnerability evidence checks on authorized local machines with structured remediation reports. | [View source](./skills/server-vulnerability-evidence-auditor/) | [Download ZIP](./packages/server-vulnerability-evidence-auditor-v1.0.0.zip) |
 
 ### Repository Structure
 
