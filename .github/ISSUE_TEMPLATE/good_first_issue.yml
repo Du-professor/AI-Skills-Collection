@@ -1,0 +1,23 @@
+name: Good First Issue / Contributor Task
+description: Propose or pick up a scoped starter contribution for AI Skills Collection
+title: "feat(skill): concise task summary"
+labels: ["good first issue", "help wanted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing to **AI Skills Collection**! Every Skill should include a clear `SKILL.md` contract and deterministic validation.
+  - type: textarea
+    id: background
+    attributes:
+      label: Background / 任务背景
+      description: Which skill, script, or doc improvement does this cover?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope & Acceptance Criteria / 范围与验收标准
+      description: Expected deliverables (`SKILL.md`, `packages/<name>-v1.0.0.zip`, CI check pass).
+    validations:
+      required: true

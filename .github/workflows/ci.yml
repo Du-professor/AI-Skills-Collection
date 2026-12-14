@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate VERSION, SKILL.md manifests, ZIP archives, and Python scripts
+        run: |
+          python3 - <<'PY'
+          import re
+          import zipfile
+          from pathlib import Path
+
+          ver = Path("VERSION").read_text(encoding="utf-8").strip()
+          assert re.fullmatch(r"\d+\.\d+\.\d+", ver), f"Invalid VERSION: {ver!r}"
+
+          readme = Path("README.md").read_text(encoding="utf-8")
+          assert f"release-v{ver}" in readme, f"README.md missing release-v{ver} badge"
+
+          skills = sorted(p for p in Path("skills").iterdir() if p.is_dir())
+          assert len(skills) >= 10, f"Expected >=10 skills, found {len(skills)}"
+
+          for skill_dir in skills:
+              skill_md = skill_dir / "SKILL.md"
+              assert skill_md.is_file(), f"Missing {skill_md}"
+              text = skill_md.read_text(encoding="utf-8")
+              assert text.startswith("---"), f"{skill_md} missing YAML frontmatter"
+              frontmatter = text.split("---", 2)[1]
+              assert re.search(r"(?m)^name:\s*\S+", frontmatter), f"{skill_md} missing name"
+              assert re.search(r"(?m)^description:\s*\S+", frontmatter), f"{skill_md} missing description"
+
+              pkg = Path("packages") / f"{skill_dir.name}-v{ver}.zip"
+              assert pkg.is_file(), f"Missing package archive: {pkg}"
+              assert pkg.name in readme, f"{pkg.name} not referenced in README.md"
+              with zipfile.ZipFile(pkg, "r") as zf:
+                  bad = zf.testzip()
+                  assert bad is None, f"Corrupt entry {bad} in {pkg}"
+                  names = zf.namelist()
+                  assert any(n.endswith("SKILL.md") for n in names), f"No SKILL.md inside {pkg}"
+
+          print(f"Validated {len(skills)} skills and packages at v{ver}")
+          PY
+      - name: Compile-check skill Python scripts
+        run: python3 -m compileall -q skills

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: GitHub Discussions (Skill Requests & Q&A)
+    url: https://github.com/Du-professor/AI-Skills-Collection/discussions
+    about: Request new skills, share use cases, or ask usage questions in Discussions.

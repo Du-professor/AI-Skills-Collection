@@ -1,5 +1,11 @@
 # AI Skills Collection
 
+<p>
+  <a href="https://github.com/Du-professor/AI-Skills-Collection/actions/workflows/ci.yml"><img src="https://github.com/Du-professor/AI-Skills-Collection/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/Du-professor/AI-Skills-Collection/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/release-v1.0.0-6F42C1?style=flat-square" alt="Release v1.0.0" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2DA44E?style=flat-square" alt="MIT License" /></a>
+</p>
+
 可复用的 AI Skill 作品集，支持源码浏览与 ZIP 包下载。
 
 A reusable collection of AI Skills with browsable source code and
