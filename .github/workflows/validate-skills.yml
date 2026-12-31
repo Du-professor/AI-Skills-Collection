@@ -1,0 +1,121 @@
+name: Validate skills
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate SKILL.md frontmatter and ZIP package layout
+        run: |
+          python3 - <<'PY'
+          import re
+          import sys
+          import zipfile
+          from pathlib import Path
+
+          errors = []
+
+          def parse_frontmatter(text, where):
+              """Return the top-level key/value pairs of a leading YAML block."""
+              lines = text.splitlines()
+              if not lines or lines[0].strip() != "---":
+                  errors.append(f"{where}: missing YAML frontmatter")
+                  return {}
+              fields = {}
+              current = None
+              for line in lines[1:]:
+                  if line.strip() == "---":
+                      return fields
+                  match = re.match(r"^([A-Za-z0-9_-]+):\s*(.*)$", line)
+                  if match:
+                      current = match.group(1)
+                      value = match.group(2).strip().strip("'\"")
+                      # Block scalars (>, |) carry their text on indented lines.
+                      fields[current] = "" if value in (">", "|", ">-", "|-") else value
+                  elif current and line[:1] in (" ", "\t") and line.strip():
+                      fields[current] = (fields[current] + " " + line.strip()).strip()
+              errors.append(f"{where}: frontmatter is not closed with ---")
+              return fields
+
+          version = Path("VERSION").read_text(encoding="utf-8").strip()
+          if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+              errors.append(f"VERSION: expected a semver like 1.0.0, got {version!r}")
+
+          skill_dirs = sorted(p for p in Path("skills").iterdir() if p.is_dir())
+          if not skill_dirs:
+              errors.append("skills/: no skill directories found")
+
+          expected_packages = set()
+          for skill_dir in skill_dirs:
+              skill_md = skill_dir / "SKILL.md"
+              if not skill_md.is_file():
+                  errors.append(f"{skill_md}: file is missing")
+                  continue
+              fields = parse_frontmatter(
+                  skill_md.read_text(encoding="utf-8"), str(skill_md)
+              )
+              if not fields.get("name"):
+                  errors.append(f"{skill_md}: frontmatter name is empty or missing")
+              elif fields["name"] != skill_dir.name:
+                  errors.append(
+                      f"{skill_md}: frontmatter name {fields['name']!r} "
+                      f"does not match directory {skill_dir.name!r}"
+                  )
+              if not fields.get("description"):
+                  errors.append(
+                      f"{skill_md}: frontmatter description is empty or missing"
+                  )
+
+              package = Path("packages") / f"{skill_dir.name}-v{version}.zip"
+              expected_packages.add(package.name)
+              if not package.is_file():
+                  errors.append(f"{package}: matching ZIP package is missing")
+                  continue
+              try:
+                  with zipfile.ZipFile(package) as archive:
+                      corrupt = archive.testzip()
+                      if corrupt is not None:
+                          errors.append(f"{package}: corrupt entry {corrupt!r}")
+                      entries = [name.replace("\\", "/") for name in archive.namelist()]
+                      candidates = sorted(
+                          (e for e in entries if e == "SKILL.md" or e.endswith("/SKILL.md")),
+                          key=lambda e: (e.count("/"), e),
+                      )
+                      packaged = candidates[0] if candidates else None
+                      if packaged is None:
+                          errors.append(f"{package}: archive contains no SKILL.md")
+                      else:
+                          packaged_fields = parse_frontmatter(
+                              archive.read(packaged).decode("utf-8"),
+                              f"{package}:{packaged}",
+                          )
+                          if packaged_fields.get("name") != skill_dir.name:
+                              errors.append(
+                                  f"{package}: packaged SKILL.md name "
+                                  f"{packaged_fields.get('name')!r} does not match "
+                                  f"directory {skill_dir.name!r}"
+                              )
+              except zipfile.BadZipFile:
+                  errors.append(f"{package}: not a readable ZIP archive")
+
+          for package in sorted(Path("packages").glob("*.zip")):
+              if package.name not in expected_packages:
+                  errors.append(f"{package}: no matching directory under skills/")
+
+          if errors:
+              print("Skill validation failed:")
+              for error in errors:
+                  print(f"  - {error}")
+              sys.exit(1)
+          print(f"Validated {len(skill_dirs)} skills and ZIP packages at v{version}")
+          PY
